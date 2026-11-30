@@ -28,3 +28,6 @@
 .claude/settings.local.json
 # Claude Code - file di lock locale
 .claude/scheduled_tasks.lock
+
+# Build parallela (build-parallel.sh)
+build/

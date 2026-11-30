@@ -78,6 +78,12 @@ pdflatex -interaction=nonstopmode SADE.tex   # 2-3 passate per assestare TOC/ind
 
 Gli altri file (`SADE-Incantesimi-vol1.tex`, `SADE-Incantesimi-vol2.tex`, `SADE-MonstruousManual.tex`, la scheda del personaggio e lo schermo del master) si compilano allo stesso modo, con una singola passata di `pdflatex` e senza indici multipli.
 
+Per ricompilare tutti i manuali principali in parallelo, ognuno in una cartella `build/` separata (così gli indici condivisi non si sovrascrivono), usa:
+
+```bash
+./build-parallel.sh
+```
+
 ## Supporta il progetto
 
 S.AD.E. è un progetto scritto e mantenuto da una sola persona, nel tempo libero, per passione verso questo gioco. Se lo trovi utile al tuo tavolo e vuoi ringraziare l'autore, puoi offrirgli un caffè tramite PayPal — ogni contributo è molto apprezzato e aiuta a tenere vivo il progetto.
