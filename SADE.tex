@@ -1,3 +1,4 @@
+% !TeX program = pdflatex
 \documentclass[12pt,a4paper,italian,openany]{book}
 
 % ═══════════════════════════════════════════════════════════════════
@@ -187,7 +188,7 @@ anchorcolor=sadeblue,
 pdftitle={S.AD.E - Second ADvanced Edition},
 pdfsubject={Gioco di Ruolo Fantasy},
 pdfauthor={Andres Zanzani},
-pdfkeywords={GDR, Fantasy, Gioco di Ruolo, Sade, AD&D, OSR},
+pdfkeywords={GDR, Fantasy, Gioco di Ruolo, Sade, AD\&D, OSR},
 pdfcreator={PDFLaTeX},
 pdfproducer={SADE Publishing},
 pdfborder={0 0 0},
@@ -266,7 +267,8 @@ tra-sfor-ma-zio-ne av-ven-tu-ra av-ver-sa-rio ma-ster
 % ───────────────────────────────────────────────────────────────────
 
 \titleformat{\chapter}[hang]
-{\normalfont\fontbarra\Huge\bfseries\color{tsrblue}}
+% Zapf Chancery esiste solo in weight medium: \bfseries darebbe un font mancante
+{\normalfont\fontbarra\Huge\color{tsrblue}}
 {%
 \begin{tikzpicture}[baseline=(num.base)]
 \node[
@@ -666,7 +668,7 @@ after skip=\baselineskip,
   \needspace{3\baselineskip}%
   \noindent\begin{minipage}{\linewidth}%
     \raggedright%
-    {\color{tsrblue}\fontbarra\Large\bfseries #1\par}%
+    {\color{tsrblue}\fontbarra\Large #1\par}%
     \vspace{2pt}%
     {\color{tsrblue}\rule{\linewidth}{1.2pt}}%
   \end{minipage}%
@@ -7300,7 +7302,7 @@ Si tira 1d20 e se il risultato è uguale o inferiore al punteggio modificato, la
 
 \textbf{Esempio:} Un personaggio con Intelligenza 18 che ha investito 2 slot extra in Araldica (modificatore base 0):
 \begin{itemize}[topsep=4pt, itemsep=2pt, parsep=0pt, leftmargin=*]
-\item Bersaglio della prova: 18 (INT) + 0 (modificatore) + 2 (bonus da 2 slot extra) = 20 → successo con tiro su d20 $\leq$20 (fallisce solo su 20 naturale)
+\item Bersaglio della prova: 18 (INT) + 0 (modificatore) + 2 (bonus da 2 slot extra) = 20 $\to$ successo con tiro su d20 $\leq$20 (fallisce solo su 20 naturale)
 \item Tentativi extra: (18 + 2) $-$ 16 = 4 tentativi extra, per un totale di 5 tentativi complessivi
 \end{itemize}
 
