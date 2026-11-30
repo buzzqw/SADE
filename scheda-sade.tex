@@ -1,0 +1,791 @@
+% !TeX program = pdflatex
+% ═══════════════════════════════════════════════════════════════════
+% S.A.D.E. — SCHEDA DEL PERSONAGGIO
+% 3 pagine A4 verticali: personaggio/combattimento, equipaggiamento/abilità, magia
+% Dati e terminologia allineati a SADE.tex
+% ═══════════════════════════════════════════════════════════════════
+\documentclass[a4paper,9pt]{extarticle}
+
+\usepackage[a4paper,margin=0.85cm,top=0.65cm,bottom=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage[sfdefault]{cabin}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{amssymb}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{2.4pt}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{tsrblue!45}
+
+\definecolor{tsrblue}{RGB}{41,82,163}
+\definecolor{tsrlightblue}{RGB}{218,231,255}
+\definecolor{tsrgray}{RGB}{248,248,250}
+\definecolor{tsrdarkgray}{RGB}{90,90,90}
+\definecolor{sadegold}{RGB}{255,215,0}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ─── BARRA DI SEZIONE ─────────────────────────────────────────────
+\newcommand{\sez}[1]{%
+  \par\vspace{2.2pt}%
+  \noindent\colorbox{tsrblue}{%
+    \parbox[c][4.4mm][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries\small #1}}%
+  \par\vspace{1pt}%
+}
+
+\newcommand{\sottosez}[1]{%
+  \par\vspace{1.2pt}\noindent{\small\bfseries\color{tsrblue}#1}\par\vspace{0.5pt}%
+}
+
+% ─── CELLE CON ETICHETTA E RIGA ───────────────────────────────────
+\newcommand{\fieldcell}[1]{%
+  \parbox[t]{\linewidth}{\scriptsize #1\\[1pt]\rule{\linewidth}{0.35pt}}%
+}
+
+\newcommand{\scorebox}{%
+  \fbox{\rule{0pt}{0.72cm}\hspace{0.62cm}}%
+}
+
+\newcommand{\chk}{\ensuremath{\square}}
+
+% ─── INTESTAZIONE CARD CARATTERISTICA ────────────────────────────
+\newcommand{\stathead}[1]{%
+  \colorbox{tsrblue}{%
+    \parbox[c][0.72cm][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\bfseries\large #1\hfill
+      \fcolorbox{white}{white}{\rule{0pt}{0.46cm}\hspace{0.62cm}}%
+    }%
+  }%
+  \vspace{0.6pt}%
+}
+
+% ─── INTESTAZIONE PAGINA ──────────────────────────────────────────
+\newcommand{\pagina}[2]{%
+  \noindent{\LARGE\bfseries\color{tsrblue}S.A.D.E.}\hfill
+  {\large\bfseries Scheda del Personaggio}\\[1pt]
+  \noindent{\small\color{tsrdarkgray}Second ADvanced Edition --- Regolamento fantasy in italiano}\hfill
+  {\small\color{tsrdarkgray}#1 \textbullet{} Pagina #2 di 5}\\[2pt]
+  \noindent\textcolor{sadegold}{\rule{\linewidth}{1.2pt}}\par\vspace{2pt}%
+}
+
+% ═══════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ═══════════════════════════════════════════════════════════════════
+% PAGINA 1 — PERSONAGGIO E COMBATTIMENTO
+% ═══════════════════════════════════════════════════════════════════
+\pagina{Personaggio e combattimento}{1}
+
+% ─── IDENTITÀ ─────────────────────────────────────────────────────
+\begin{tabularx}{\linewidth}{|>{\bfseries}p{2.35cm}|Y|>{\bfseries}p{2.35cm}|Y|}
+\hline
+Personaggio & & Giocatore & \\[0.15cm] \hline
+Razza & & Classe / Kit & \\[0.15cm] \hline
+Allineamento & & Divinità & \\[0.15cm] \hline
+Livello & & PE & \\[0.15cm] \hline
+Taglia / Età & & Altezza / Peso / Occhi & \\[0.15cm] \hline
+Origine & & Campagna & \\[0.15cm] \hline
+\end{tabularx}
+
+% ─── CARATTERISTICHE ──────────────────────────────────────────────
+\sez{CARATTERISTICHE E MODIFICATORI}
+
+\rowcolors{1}{white}{tsrlightblue!50}
+\noindent\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{1.05cm}|>{\centering\arraybackslash}p{1.55cm}|*{5}{Y}|}
+\hline
+\rowcolor{tsrblue}
+\color{white}\textbf{Car.} & \color{white}\textbf{Punteggio} & \multicolumn{5}{c}{\color{white}\textbf{Modificatori}} \\
+\hline
+\textbf{FOR} & \scorebox & \fieldcell{Bonus TxC} & \fieldcell{Bonus Danno} & \fieldcell{Peso Trasp.} & \fieldcell{Sollev.} & \fieldcell{Sforzo \%} \\ \hline
+\textbf{DES} & \scorebox & \fieldcell{Mod. Reazione} & \fieldcell{Attacco a Distanza} & \fieldcell{Difensivo (CA/TS)} & \fieldcell{Altro} & \fieldcell{Note} \\ \hline
+\textbf{CON} & \scorebox & \fieldcell{PF / DV} & \fieldcell{Shock \%} & \fieldcell{Resurr. \%} & \fieldcell{TS Veleno} & \fieldcell{Rigenerazione} \\ \hline
+\textbf{INT} & \scorebox & \fieldcell{Lingue} & \fieldcell{Max Liv. Inc.} & \fieldcell{\% Apprendere} & \fieldcell{Inc. Bonus} & \fieldcell{Immunità Illusioni} \\ \hline
+\textbf{SAG} & \scorebox & \fieldcell{Dif. Magica} & \fieldcell{Inc. Bonus} & \fieldcell{\% Fallimento} & \fieldcell{Immunità Incantesimi} & \fieldcell{Note} \\ \hline
+\textbf{CAR} & \scorebox & \fieldcell{Max Seguaci} & \fieldcell{Lealtà Base} & \fieldcell{Mod. Reazione} & \fieldcell{Altro} & \fieldcell{Note} \\ \hline
+\end{tabularx}
+
+% ─── TIRI SALVEZZA, CA, PF ────────────────────────────────────────
+\sez{TIRI SALVEZZA, ARMATURA E PUNTI FERITA}
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\sottosez{Tiri Salvezza}
+\begin{tabularx}{\linewidth}{|L{4.6cm}|C{1.1cm}|C{1.2cm}|C{1.2cm}|}
+\hline
+\rowcolor{tsrlightblue} & \textbf{Base} & \textbf{Mod.} & \textbf{Tot.} \\
+\hline
+Paralisi, Veleno, Morte & & & \\[0.32cm] \hline
+Verga, Bacchetta, Bastone & & & \\[0.32cm] \hline
+Pietrificazione, Polimorfismo & & & \\[0.32cm] \hline
+Soffio del Drago & & & \\[0.32cm] \hline
+Incantesimi & & & \\[0.32cm] \hline
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\sottosez{Classe Armatura}
+\begin{tabularx}{\linewidth}{|L{3.4cm}|C{1.3cm}|L{2.3cm}|C{1.3cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Situazione} & \textbf{CA} & \textbf{Situazione} & \textbf{CA} \\
+\hline
+Normale & & Senza scudo & \\[0.15cm] \hline
+Sorpreso & & Retroguardia & \\[0.15cm] \hline
+Tipo armatura & & Scudo / Elmo & \\[0.15cm] \hline
+\end{tabularx}
+\vspace{2pt}
+\sottosez{Punti Ferita}
+\begin{tabularx}{\linewidth}{|L{2.8cm}|C{1.6cm}|L{2.6cm}|C{1.6cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Totali} & & \textbf{Attuali} & \\
+\hline
+Temporanei & & Dadi Vita & \\[0.16cm] \hline
+\end{tabularx}
+\end{minipage}
+
+% ─── COMBATTIMENTO ────────────────────────────────────────────────
+\sez{COMBATTIMENTO}
+
+\noindent\begin{tabularx}{\linewidth}{|L{2.3cm}|C{1.6cm}|L{2.3cm}|C{1.6cm}|L{2.5cm}|C{1.6cm}|L{2.3cm}|C{1.6cm}|}
+\hline
+\rowcolor{tsrlightblue}
+\textbf{THAC0} & & \textbf{\# Attacchi} & & \textbf{Iniziativa} & & \textbf{Movimento} & \\[0.3cm] \hline
+\end{tabularx}
+{\scriptsize\itshape Iniziativa: 1d10 + Velocità Arma o Tempo di Lancio $-$ mod. Reazione Destrezza; il totale più basso agisce per primo.\par}
+
+% ─── ARMI ─────────────────────────────────────────────────────────
+\sez{ARMI}
+
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{|L{3.7cm}|C{0.85cm}|C{1.15cm}|C{1.15cm}|C{1.1cm}|C{1.35cm}|C{1.35cm}|C{1.55cm}|C{0.85cm}|C{0.85cm}|Y|}
+\hline
+\rowcolor{tsrlightblue}
+\textbf{Arma} & \textbf{\#Att} & \textbf{Bonus TxC} & \textbf{Bonus Danno} & \textbf{THAC0} & \textbf{Danno P--M} & \textbf{Danno G} & \textbf{Gittata C/M/L} & \textbf{Vel.} & \textbf{Peso} & \textbf{Note} \\
+\hline
+ & & & & & & & & & & \\[0.26cm] \hline
+ & & & & & & & & & & \\[0.26cm] \hline
+ & & & & & & & & & & \\[0.26cm] \hline
+ & & & & & & & & & & \\[0.26cm] \hline
+ & & & & & & & & & & \\[0.26cm] \hline
+\end{tabularx}
+}
+
+% ─── ABILITÀ SPECIALI ─────────────────────────────────────────────
+\sez{ABILITÀ SPECIALI DI CLASSE E RAZZA}
+
+\begin{tabularx}{\linewidth}{|Y|}
+\hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\end{tabularx}
+
+\vspace{1pt}
+\noindent{\scriptsize\textbf{Punti Personaggio (PP):} spesi \rule{1.2cm}{0.35pt}\hfill disponibili \rule{1.2cm}{0.35pt}}\par
+
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════
+% PAGINA 2 — EQUIPAGGIAMENTO E ABILITÀ
+% ═══════════════════════════════════════════════════════════════════
+\pagina{Equipaggiamento, abilità e tesoro}{2}
+
+% ─── EQUIPAGGIAMENTO ──────────────────────────────────────────────
+\sez{EQUIPAGGIAMENTO}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.8cm}|C{1.0cm}|C{1.5cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Oggetto} & \textbf{Q.tà} & \textbf{Peso} & \textbf{Posizione} \\
+\hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.8cm}|C{1.0cm}|C{1.5cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Oggetto} & \textbf{Q.tà} & \textbf{Peso} & \textbf{Posizione} \\
+\hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+ & & & \\[0.28cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+\vspace{2pt}
+\noindent\begin{tabularx}{\linewidth}{|L{3.2cm}|C{2cm}|L{3.2cm}|C{2cm}|L{3.2cm}|Y|}
+\hline
+\rowcolor{tsrlightblue}
+\textbf{Peso totale} & & \textbf{Ingombro} & & \textbf{Note} & \\[0.14cm] \hline
+\end{tabularx}
+
+% ─── TESORO E PE ──────────────────────────────────────────────────
+\sez{TESORO ED ESPERIENZA}
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\sottosez{Monete e valori}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|L{2.2cm}|Y|L{2.2cm}|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Moneta} & \textbf{Quantità} & \textbf{Moneta} & \textbf{Quantità} \\
+\hline
+Platino (MP) & & Oro (MO) & \\[0.16cm] \hline
+Electrum (ME) & & Argento (MA) & \\[0.16cm] \hline
+Rame (MR) & & Gemme & \\[0.16cm] \hline
+\end{tabularx}
+}
+\vspace{2pt}
+\sottosez{Oggetti di valore}
+\begin{tabularx}{\linewidth}{|Y|}
+\hline
+\\[0.25cm] \hline
+\\[0.25cm] \hline
+\\[0.25cm] \hline
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}
+\sottosez{Esperienza}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|L{3.6cm}|Y|L{3.6cm}|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Punti attuali} & & \textbf{Prossimo livello} & \\[0.3cm] \hline
+\textbf{Bonus PE \%} & & \textbf{Livello limite} & \\[0.16cm] \hline
+\end{tabularx}
+}
+\vspace{2pt}
+\sottosez{Oggetti magici}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{1.2cm}|C{1.3cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Oggetto} & \textbf{Cariche} & \textbf{Peso} \\
+\hline
+ & & \\[0.14cm] \hline
+ & & \\[0.14cm] \hline
+ & & \\[0.14cm] \hline
+ & & \\[0.14cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+% ─── COMPETENZE ───────────────────────────────────────────────────
+\sez{COMPETENZE E LINGUE}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Competenze militari}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.9cm}|C{1.1cm}|C{1.1cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Competenza} & \textbf{Slot} & \textbf{Car.} & \textbf{Tot.} \\
+\hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Competenze non militari}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.9cm}|C{1.1cm}|C{1.1cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Competenza} & \textbf{Slot} & \textbf{Car.} & \textbf{Tot.} \\
+\hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+ & & & \\[0.14cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+% ─── PERSONALITÀ E NOTE ───────────────────────────────────────────
+\sez{PERSONALITÀ, TALENTI E NOTE}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|L{2.6cm}|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Personalità} & \\[0.28cm] \hline
+\textbf{Ideali} & \\[0.28cm] \hline
+\textbf{Legami} & \\[0.28cm] \hline
+\textbf{Difetti} & \\[0.28cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Talenti} \\
+\hline
+\\[0.24cm] \hline
+\\[0.24cm] \hline
+\rowcolor{tsrlightblue} \textbf{Lingue conosciute} \\
+\hline
+\\[0.24cm] \hline
+\\[0.24cm] \hline
+\rowcolor{tsrlightblue} \textbf{Storia e note} \\
+\hline
+\\[0.24cm] \hline
+\\[0.24cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+
+
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════
+% PAGINA 3 — ABILITÀ DA LADRO, NON-MORTI E COMPAGNI
+% ═══════════════════════════════════════════════════════════════════
+\pagina{Abilità da ladro, non-morti e compagni}{3}
+
+% ─── LADRO E NON-MORTI ────────────────────────────────────────────
+\sez{ABILITÀ DA LADRO E SCACCIARE NON-MORTI}
+
+\noindent
+\begin{minipage}[t]{0.53\linewidth}
+\sottosez{Abilità da ladro}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.85cm}|C{1.0cm}|C{0.9cm}|C{1.35cm}|C{0.95cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Abilità} & \textbf{Base} & \textbf{Razza} & \textbf{DES} & \textbf{Altro (armat./kit)} & \textbf{Tot.} \\
+\hline
+Svuotare Tasche & 15\% & & & & \\[0.38cm] \hline
+Scassinare Serrature & 10\% & & & & \\[0.38cm] \hline
+Trovare/Rimuovere Trappole & 5\% & & & & \\[0.38cm] \hline
+Muoversi Silenziosamente & 10\% & & & & \\[0.38cm] \hline
+Nascondersi nelle Ombre & 5\% & & & & \\[0.38cm] \hline
+Sentire Rumori & 15\% & & & & \\[0.38cm] \hline
+Scalare Pareti & 60\% & & & & \\[0.38cm] \hline
+Leggere Linguaggi & 0\% & & & & \\[0.38cm] \hline
+Pugnalata alle Spalle & $\times2$ & & & & \\[0.38cm] \hline
+\end{tabularx}
+}
+{\scriptsize\itshape Punti da distribuire: 50 alla creazione, 35 per livello. Uso pergamene: 20\% (1--4), 30\% (5--6), 50\% (7--8), 70\% (9--10), 80\% (11+).\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\sottosez{Scacciare Non-Morti}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{1.4cm}|C{1.4cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Non-morto / DV} & \textbf{Tiro} & \textbf{Esito} \\
+\hline
+Scheletro o 1 DV & & \\[0.30cm] \hline
+Zombie & & \\[0.30cm] \hline
+Ghoul o 2 DV & & \\[0.30cm] \hline
+Ombra o 3--4 DV & & \\[0.30cm] \hline
+Wight o 5 DV & & \\[0.30cm] \hline
+Ghast & & \\[0.30cm] \hline
+Wraith o 6 DV & & \\[0.30cm] \hline
+Mummia o 7 DV & & \\[0.30cm] \hline
+Spettro o 8 DV & & \\[0.30cm] \hline
+Vampiro o 9 DV & & \\[0.30cm] \hline
+Fantasma o 10 DV & & \\[0.30cm] \hline
+Lich o 11+ DV & & \\[0.30cm] \hline
+Speciali & & \\[0.30cm] \hline
+\end{tabularx}
+}
+{\scriptsize\itshape T = automatico; D = distrugge; D* = distrugge 2d4 aggiuntive; -- = fallisce. Raggio 27 m. Paladino: come Sacerdote di 2 livelli inferiori.\par}
+\end{minipage}
+
+% ─── ABILITÀ SPECIALI DEL LADRO ──────────────────────────────────
+\sez{ABILITÀ SPECIALI DEL LADRO (PP)}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.8cm}|C{0.7cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Abilità} & \textbf{PP} & \textbf{Presa} \\
+\hline
+Arma Accurata & 15 & \chk \\[0.30cm] \hline
+Bonus Punti Ferita & 10 & \chk \\[0.30cm] \hline
+Bonus di Difesa & 5 & \chk \\[0.30cm] \hline
+Contrattacco & 5 & \chk \\[0.30cm] \hline
+Dividi e Conquista & 10 & \chk \\[0.30cm] \hline
+Colpisci in Gruppo & 10 & \chk \\[0.30cm] \hline
+Evasione & 15 & \chk \\[0.30cm] \hline
+Furtività Astuta & 5 & \chk \\[0.30cm] \hline
+Gergo dei Ladri & 5 & \chk \\[0.30cm] \hline
+Individuare il Magico & 10 & \chk \\[0.30cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.8cm}|C{0.7cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Abilità} & \textbf{PP} & \textbf{Presa} \\
+\hline
+Lettura dei Linguaggi & 5 & \chk \\[0.30cm] \hline
+Movimento Sconcertante & 5 & \chk \\[0.30cm] \hline
+Opportunista & 10 & \chk \\[0.30cm] \hline
+Molto Opportunista & 10 & \chk \\[0.30cm] \hline
+Pugnalata alle Spalle & 10 & \chk \\[0.30cm] \hline
+Schivata Prodigiosa & 10 & \chk \\[0.30cm] \hline
+Schivata Rotolata & 15 & \chk \\[0.30cm] \hline
+Specializzazione in un'arma & 15 & \chk \\[0.30cm] \hline
+Uso delle Pergamene & 5 & \chk \\[0.30cm] \hline
+Altre: & & \chk \\[0.30cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+{\scriptsize\itshape Le abilità si acquistano con i Punti Personaggio (PP) della classe; segna con \chk{} quelle possedute.\par}
+
+% ─── COMPAGNI ─────────────────────────────────────────────────────
+\sez{COMPAGNI, SEGUACI E ANIMALI}
+
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{|L{3.1cm}|L{2.6cm}|C{1.0cm}|C{1.2cm}|C{1.0cm}|C{1.2cm}|L{2.3cm}|C{1.0cm}|Y|}
+\hline
+\rowcolor{tsrlightblue}
+\textbf{Nome} & \textbf{Razza/Classe} & \textbf{CA} & \textbf{DV/Liv.} & \textbf{\#Att} & \textbf{THAC0} & \textbf{Danni/Effetti} & \textbf{PF} & \textbf{Note} \\
+\hline
+ & & & & & & & & \\[0.55cm] \hline
+ & & & & & & & & \\[0.55cm] \hline
+ & & & & & & & & \\[0.55cm] \hline
+ & & & & & & & & \\[0.55cm] \hline
+ & & & & & & & & \\[0.55cm] \hline
+ & & & & & & & & \\[0.55cm] \hline
+\end{tabularx}
+}
+
+
+\sez{NOTE}
+
+\begin{tabularx}{\linewidth}{|Y|}
+\hline
+\\[0.35cm] \hline
+\\[0.35cm] \hline
+\\[0.35cm] \hline
+\\[0.35cm] \hline
+\\[0.35cm] \hline
+\end{tabularx}
+
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════
+% PAGINA 4 — MAGIA E INCANTESIMI
+% ═══════════════════════════════════════════════════════════════════
+\pagina{Magia e incantesimi}{4}
+
+% ─── SLOT ─────────────────────────────────────────────────────────
+\sez{INCANTESIMI AL GIORNO}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Arcani (Mago, Stregone, Bardo)}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|C{1.2cm}|Y|Y|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Liv.} & \textbf{Slot} & \textbf{Usati} & \textbf{Preparati} \\
+\hline
+1$^\circ$ & & & \\[0.2cm] \hline
+2$^\circ$ & & & \\[0.2cm] \hline
+3$^\circ$ & & & \\[0.2cm] \hline
+4$^\circ$ & & & \\[0.2cm] \hline
+5$^\circ$ & & & \\[0.2cm] \hline
+6$^\circ$ & & & \\[0.2cm] \hline
+7$^\circ$ & & & \\[0.2cm] \hline
+8$^\circ$ & & & \\[0.2cm] \hline
+9$^\circ$ & & & \\[0.2cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Divini (Chierico, Druido, Paladino, Ranger)}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|C{1.2cm}|Y|Y|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Liv.} & \textbf{Slot} & \textbf{Usati} & \textbf{Preparati} \\
+\hline
+1$^\circ$ & & & \\[0.2cm] \hline
+2$^\circ$ & & & \\[0.2cm] \hline
+3$^\circ$ & & & \\[0.2cm] \hline
+4$^\circ$ & & & \\[0.2cm] \hline
+5$^\circ$ & & & \\[0.2cm] \hline
+6$^\circ$ & & & \\[0.2cm] \hline
+7$^\circ$ & & & \\[0.2cm] \hline
+\multicolumn{4}{|l|}{\textbf{Sfere disponibili:} \rule{4.2cm}{0.35pt}} \\[0.2cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+% ─── LISTA INCANTESIMI ────────────────────────────────────────────
+\sez{INCANTESIMI CONOSCIUTI E PREPARATI}
+
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{|C{0.7cm}|L{4.5cm}|L{2.0cm}|C{1.2cm}|C{1.3cm}|C{1.8cm}|L{2.2cm}|Y|}
+\hline
+\rowcolor{tsrlightblue}
+\textbf{Liv.} & \textbf{Incantesimo} & \textbf{Scuola/Sfera} & \textbf{Tempo} & \textbf{Gittata} & \textbf{Durata} & \textbf{Area} & \textbf{Note} \\
+\hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+ & & & & & & & \\[0.15cm] \hline
+\end{tabularx}
+}
+
+% ─── MAGIA VARIA ─────────────────────────────────────────────────
+\sez{OGGETTI MAGICI E NOTE}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Oggetti magici}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{1.0cm}|C{1.0cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Oggetto} & \textbf{Car.} & \textbf{Peso} \\
+\hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+ & & \\[0.28cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Note magiche}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|}
+\hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\\[0.32cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+\vfill
+{\scriptsize\color{tsrdarkgray}
+\textbf{Promemoria magia:} dichiara l'incantesimo prima dell'iniziativa; somma il Tempo di Lancio. Se subisci danno durante il lancio, TS su Incantesimi o perdi l'incantesimo. Senza componenti verbali/somatiche/materiali l'incantesimo non può essere lanciato. TS del bersaglio: 1d20 $\ge$ TS Incantesimi.\par}
+
+
+\clearpage
+
+% ═══════════════════════════════════════════════════════════════════
+% PAGINA 5 — POTERI PSIONICI
+% ═══════════════════════════════════════════════════════════════════
+\pagina{Poteri psionici}{5}
+
+\sez{FORZA PSIONICA (PSP)}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|L{2.7cm}|C{1.5cm}|L{2.7cm}|C{1.5cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{PSP totali} & & \textbf{PSP attuali} & \\
+\hline
+\end{tabularx}
+}
+\vspace{2pt}
+{\scriptsize\itshape PSP iniziali = COS + INT + SAG. Dal 2$^\circ$ livello: +10 + (SAG+INT+COS$-$30)/2.\par}
+\vspace{2pt}
+\sottosez{Recupero PSP}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{2.0cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Attività} & \textbf{PSP} \\
+\hline
+Sforzo intenso\textsuperscript{*} & nessuno \\[0.22cm] \hline
+Camminare, cavalcare & 3/ora \\[0.22cm] \hline
+Seduto, riposo, lettura & 6/ora \\[0.22cm] \hline
+Rinnovamento\textsuperscript{**}, dormire & liv/ora \\[0.22cm] \hline
+\end{tabularx}
+}
+{\scriptsize\textsuperscript{*}Combattimento, corsa, nuoto, arrampicata. \textsuperscript{**}Meditazione profonda o trance psionica.\par}
+\vspace{2pt}
+\sottosez{Discipline accessibili}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|C{0.7cm}|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Disciplina} & \textbf{Presa} \\
+\hline
+Chiaroveggenza & \chk \\[0.26cm] \hline
+Psicocinesi & \chk \\[0.26cm] \hline
+Psicometabolismo & \chk \\[0.26cm] \hline
+Psicotrasporto & \chk \\[0.26cm] \hline
+Telepatia & \chk \\[0.26cm] \hline
+Metapsionica (opzionale) & \chk \\[0.26cm] \hline
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\sottosez{Progressione dei poteri}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|C{1.1cm}|Y|Y|Y|Y|}
+\hline
+\rowcolor{tsrlightblue} \textbf{Liv.} & \textbf{Discip.} & \textbf{Scienze} & \textbf{Devoz.} & \textbf{Modi dif.} \\
+\hline
+1 & 1 & 1 & 3 & 1 \\[0.18cm] \hline
+2 & 2 & 1 & 5 & 1 \\[0.18cm] \hline
+3 & 2 & 2 & 7 & 2 \\[0.18cm] \hline
+4 & 2 & 2 & 9 & 2 \\[0.18cm] \hline
+5 & 2 & 3 & 10 & 3 \\[0.18cm] \hline
+6 & 3 & 3 & 11 & 3 \\[0.18cm] \hline
+7 & 3 & 4 & 12 & 4 \\[0.18cm] \hline
+8 & 3 & 4 & 13 & 4 \\[0.18cm] \hline
+9 & 3 & 5 & 14 & 5 \\[0.18cm] \hline
+10 & 4 & 5 & 15 & 5 \\[0.18cm] \hline
+11 & 4 & 6 & 16 & 5 \\[0.18cm] \hline
+12 & 4 & 6 & 17 & 5 \\[0.18cm] \hline
+13 & 4 & 7 & 18 & 5 \\[0.18cm] \hline
+14 & 5 & 7 & 19 & 5 \\[0.18cm] \hline
+15 & 5 & 8 & 20 & 5 \\[0.18cm] \hline
+16 & 5 & 8 & 21 & 5 \\[0.18cm] \hline
+17 & 5 & 9 & 22 & 5 \\[0.18cm] \hline
+18 & 6 & 9 & 23 & 5 \\[0.18cm] \hline
+19 & 6 & 10 & 24 & 5 \\[0.18cm] \hline
+20 & 6 & 10 & 25 & 5 \\[0.18cm] \hline
+\end{tabularx}
+}
+\end{minipage}
+
+\sez{POTERI CONOSCIUTI}
+
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{|L{4.0cm}|L{2.2cm}|L{2.2cm}|C{1.1cm}|C{1.2cm}|C{0.9cm}|C{1.2cm}|Y|}
+\hline
+\rowcolor{tsrlightblue}
+\textbf{Potere} & \textbf{Disciplina} & \textbf{Scienza/Devozione} & \textbf{Costo PSP} & \textbf{Mantenim.} & \textbf{Tempo} & \textbf{Prova} & \textbf{Note} \\
+\hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+ & & & & & & & \\[0.28cm] \hline
+\end{tabularx}
+}
+
+\sez{NOTE PSIONICHE}
+
+{\scriptsize
+\begin{tabularx}{\linewidth}{|Y|}
+\hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\\[0.30cm] \hline
+\end{tabularx}
+}
+
+\vfill
+{\scriptsize\color{tsrdarkgray}
+\textbf{Promemoria psionico:} \textbf{Prova di Potere} = 1d20 $\le$ caratteristica modificata dal potere; 1 = successo automatico, 20 = fallimento automatico. Se la prova fallisce, spendi comunque \textbf{metà del costo in PSP}. \textbf{Tempo di preparazione:} 0 = istantaneo, 1+ = il potere si attiva alla fine del round. Il fallimento non impedisce di ritentare, ma consuma PSP.\par}
+
+\end{document}

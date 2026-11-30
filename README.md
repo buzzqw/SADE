@@ -56,6 +56,9 @@ Oltre ai manuali, il repository include fogli di consultazione rapida pensati pe
 | Strumento | Contenuto | Scarica | Sorgente |
 |---|---|:---:|:---:|
 | **Schermo del Master** *(beta, in miglioramento)* | 5 pannelli A4 orizzontali con le tabelle più consultate al tavolo: THAC0, tiri salvezza, scacciare non-morti, danno armi, incantesimi al giorno, esplorazione e incontri. | [🛡️ PDF](screengem.pdf) | [`screengem.tex`](screengem.tex) |
+| **Schermo del Master v4** *(+ completo)* | 5 pannelli A4 orizzontali, layout a 3 colonne e palette SADE: combattimento, tiri salvezza, scacciare non-morti, condizioni, caratteristiche, magia, abilità da ladro, equipaggiamento, luce, viaggio e incontri. Dati verificati contro le tabelle canoniche di `SADE.tex` e del Mostruario. | [🛡️ PDF](screengemv4.pdf) | [`screengemv4.tex`](screengemv4.tex) |
+| **Scheda del Personaggio SADE — Sobrio** | 5 pagine A4 verticali, palette SADE: 1) personaggio e combattimento; 2) equipaggiamento, tesoro, competenze, personalità, talenti e note; 3) abilità da ladro, scacciare non-morti e compagni; 4) magia e incantesimi; 5) poteri psionici. | [📄 PDF](scheda-sade.pdf) | [`scheda-sade.tex`](scheda-sade.tex) |
+| **Scheda del Personaggio SADE — Classico AD&D 2E** | La stessa scheda in 5 pagine, con layout classico AD&D 2E: caratteristiche a sinistra, tiri salvezza e armatura/PF a destra, combattimento e armi sotto; intestazioni a riga nera, tab nere, niente righe alternate e caratteri Times. | [📄 PDF](scheda-sade-classic.pdf) | [`scheda-sade-classic.tex`](scheda-sade-classic.tex) |
 
 ## Struttura del repository
 
