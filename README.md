@@ -31,6 +31,7 @@ Ogni pagina di questi manuali è composta a mano in LaTeX, tabella per tabella: 
 
 - [I manuali](#i-manuali)
 - [Strumenti da tavolo](#strumenti-da-tavolo)
+- [Traduzione fedele del Player's Handbook (uso privato)](#traduzione-fedele-del-players-handbook-uso-privato)
 - [Struttura del repository](#struttura-del-repository)
 - [Compilazione](#compilazione)
 - [Supporta il progetto](#supporta-il-progetto)
@@ -58,6 +59,16 @@ Oltre ai manuali, il repository include fogli di consultazione rapida pensati pe
 | **Schermo del Master** | 5 pannelli A4 orizzontali, layout a 3 colonne e palette SADE: combattimento, tiri salvezza, scacciare non-morti, condizioni, caratteristiche, magia, abilità da ladro, equipaggiamento, luce, viaggio e incontri. Dati verificati contro le tabelle canoniche di `SADE.tex` e del Mostruario. | [🛡️ PDF](screengemv4.pdf) | [`screengemv4.tex`](screengemv4.tex) |
 | **Scheda del Personaggio SADE — Sobrio** | 5 pagine A4 verticali, palette SADE: 1) personaggio e combattimento; 2) equipaggiamento, tesoro, competenze, personalità, talenti e note; 3) abilità da ladro, scacciare non-morti e compagni; 4) magia e incantesimi; 5) poteri psionici. | [📄 PDF](scheda-sade.pdf) | [`scheda-sade.tex`](scheda-sade.tex) |
 | **Scheda del Personaggio SADE — Classico AD&D 2E** | La stessa scheda in 5 pagine, con layout classico AD&D 2E: caratteristiche a sinistra, tiri salvezza e armatura/PF a destra, combattimento e armi sotto; intestazioni a riga nera, tab nere, niente righe alternate e caratteri Times. | [📄 PDF](scheda-sade-classic.pdf) | [`scheda-sade-classic.tex`](scheda-sade-classic.tex) |
+
+## Traduzione fedele del Player's Handbook (uso privato)
+
+Accanto a S.AD.E. il repository ospita un lavoro **separato e di natura giuridica diversa**: la traduzione italiana **fedele / verbatim** del *Player's Handbook* di AD&D 2ª Edizione, con cui l'autore ha confrontato riga per riga il proprio regolamento homebrew. Non fa parte di S.AD.E., non è un'opera originale e **non è coperta dalla licenza Creative Commons** di questo progetto.
+
+| Documento | Contenuto | Pagine | Scarica | Sorgente |
+|---|---|:---:|:---:|:---:|
+| **Player's Handbook AD&D 2E — traduzione fedele** | Traduzione verbatim del manuale del giocatore originale, tenuta nel repository come riferimento di lavoro per verificare le modifiche apportate in S.AD.E. | 399 | [📄 PDF](PHB-fedele-v3.pdf) | [`PHB-fedele-v3.tex`](PHB-fedele-v3.tex) |
+
+> ⚠️ **Uso strettamente privato — non distribuire.** Il testo di questa traduzione appartiene a TSR, Inc. / Wizards of the Coast, Inc. / Hasbro, Inc.; la traduzione è a cura dell'autore del repository ed è destinata esclusivamente al suo tavolo di gioco, non è rilasciata sotto licenza CC BY-NC-SA e non rientra tra le opere distribuite da questo progetto. Se hai clonato il repository, **non ridistribuirla**.
 
 ## Struttura del repository
 
@@ -97,6 +108,6 @@ Maggiori dettagli nel capitolo "Immagini e Licenza" del manuale base.
 
 ### Nota legale
 
-*S.AD.E.* è un'opera fan non ufficiale, realizzata senza scopo di lucro, ispirata ad *Advanced Dungeons & Dragons 2ª Edizione* — un marchio originariamente pubblicato da TSR, Inc. e attualmente di proprietà di Wizards of the Coast, Inc. / Hasbro, Inc. Il progetto non è affiliato, approvato né sponsorizzato da Wizards of the Coast o Hasbro, e non intende infrangerne i diritti: nessun testo, illustrazione o asset protetto da copyright dei manuali originali viene qui riprodotto, l'intero regolamento è stato riscritto in forma originale. *Dungeons & Dragons* e *Advanced Dungeons & Dragons* sono marchi registrati dei rispettivi proprietari.
-</content>
-</invoke>
+*S.AD.E.* è un'opera fan non ufficiale, realizzata senza scopo di lucro, ispirata ad *Advanced Dungeons & Dragons 2ª Edizione* — un marchio originariamente pubblicato da TSR, Inc. e attualmente di proprietà di Wizards of the Coast, Inc. / Hasbro, Inc. Il progetto non è affiliato, approvato né sponsorizzato da Wizards of the Coast o Hasbro, e non intende infrangerne i diritti: l'intero regolamento di S.AD.E. è stato riscritto in forma originale, senza riprodurre testo, illustrazioni o asset protetti da copyright dei manuali originali. *Dungeons & Dragons* e *Advanced Dungeons & Dragons* sono marchi registrati dei rispettivi proprietari.
+
+Fa eccezione a quanto sopra, e non è coperta dalla licenza CC BY-NC-SA, la [traduzione fedele del Player's Handbook](#traduzione-fedele-del-players-handbook-uso-privato): si tratta di una traduzione verbatim di materiale protetto, tenuta nel repository a uso esclusivamente privato dell'autore e non distribuita come opera del progetto.
