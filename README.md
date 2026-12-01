@@ -13,7 +13,7 @@
 [![Mostri: 396](https://img.shields.io/badge/Mostri-396-8b0000.svg)](#i-manuali)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-00457C.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=azanzani@gmail.com&item_name=Support+SADE+Project) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/buzzqw)
 
-**[📖 Scarica il Manuale Base](SADE.pdf) · 🔮 Incantesimi [Vol. I](SADE-Incantesimi-vol1.pdf) / [Vol. II](SADE-Incantesimi-vol2.pdf) · [👹 Mostruario](SADE-MonstruousManual.pdf) · [🛡️ Schermo del Master](screengem.pdf)**
+**[📖 Scarica il Manuale Base](SADE.pdf) · 🔮 Incantesimi [Vol. I](SADE-Incantesimi-vol1.pdf) / [Vol. II](SADE-Incantesimi-vol2.pdf) · [👹 Mostruario](SADE-MonstruousManual.pdf) · [🛡️ Schermo del Master](screengemv4.pdf) · 📄 Schede [Sobria](scheda-sade.pdf) / [Classica](scheda-sade-classic.pdf)**
 
 </div>
 
@@ -55,8 +55,7 @@ Oltre ai manuali, il repository include fogli di consultazione rapida pensati pe
 
 | Strumento | Contenuto | Scarica | Sorgente |
 |---|---|:---:|:---:|
-| **Schermo del Master** *(beta, in miglioramento)* | 5 pannelli A4 orizzontali con le tabelle più consultate al tavolo: THAC0, tiri salvezza, scacciare non-morti, danno armi, incantesimi al giorno, esplorazione e incontri. | [🛡️ PDF](screengem.pdf) | [`screengem.tex`](screengem.tex) |
-| **Schermo del Master v4** *(+ completo)* | 5 pannelli A4 orizzontali, layout a 3 colonne e palette SADE: combattimento, tiri salvezza, scacciare non-morti, condizioni, caratteristiche, magia, abilità da ladro, equipaggiamento, luce, viaggio e incontri. Dati verificati contro le tabelle canoniche di `SADE.tex` e del Mostruario. | [🛡️ PDF](screengemv4.pdf) | [`screengemv4.tex`](screengemv4.tex) |
+| **Schermo del Master** | 5 pannelli A4 orizzontali, layout a 3 colonne e palette SADE: combattimento, tiri salvezza, scacciare non-morti, condizioni, caratteristiche, magia, abilità da ladro, equipaggiamento, luce, viaggio e incontri. Dati verificati contro le tabelle canoniche di `SADE.tex` e del Mostruario. | [🛡️ PDF](screengemv4.pdf) | [`screengemv4.tex`](screengemv4.tex) |
 | **Scheda del Personaggio SADE — Sobrio** | 5 pagine A4 verticali, palette SADE: 1) personaggio e combattimento; 2) equipaggiamento, tesoro, competenze, personalità, talenti e note; 3) abilità da ladro, scacciare non-morti e compagni; 4) magia e incantesimi; 5) poteri psionici. | [📄 PDF](scheda-sade.pdf) | [`scheda-sade.tex`](scheda-sade.tex) |
 | **Scheda del Personaggio SADE — Classico AD&D 2E** | La stessa scheda in 5 pagine, con layout classico AD&D 2E: caratteristiche a sinistra, tiri salvezza e armatura/PF a destra, combattimento e armi sotto; intestazioni a riga nera, tab nere, niente righe alternate e caratteri Times. | [📄 PDF](scheda-sade-classic.pdf) | [`scheda-sade-classic.tex`](scheda-sade-classic.tex) |
 
@@ -76,7 +75,7 @@ makeindex -o Kit.ind Kit.idx
 pdflatex -interaction=nonstopmode SADE.tex   # 2-3 passate per assestare TOC/indici/riferimenti
 ```
 
-Gli altri file (`SADE-Incantesimi-vol1.tex`, `SADE-Incantesimi-vol2.tex`, `SADE-MonstruousManual.tex`, la scheda del personaggio e lo schermo del master) si compilano allo stesso modo, con una singola passata di `pdflatex` e senza indici multipli.
+Gli altri file (`SADE-Incantesimi-vol1.tex`, `SADE-Incantesimi-vol2.tex`, `SADE-MonstruousManual.tex`, le schede del personaggio e lo schermo del master) si compilano allo stesso modo, con una singola passata di `pdflatex` e senza indici multipli.
 
 Per ricompilare tutti i manuali principali in parallelo, ognuno in una cartella `build/` separata (così gli indici condivisi non si sovrascrivono), usa:
 
