@@ -31,3 +31,53 @@
 
 # Build parallela (build-parallel.sh)
 build/
+
+# ---------------------------------------------------------------------------
+# MATERIALE PRIVATO - NON PUBBLICARE
+# Traduzioni e scansioni di manuali AD&D originali, protette da copyright di
+# TSR / Wizards of the Coast. Uso esclusivamente privato dell'autore: non
+# devono MAI finire nel repository pubblico (attenzione a `git add .` e
+# `git add -A`, che le includerebbero tutte).
+# ---------------------------------------------------------------------------
+# Traduzioni fedeli / riadattamenti di manuali originali
+PHB-fedele*.tex
+PHB-fedele*.pdf
+PHB-fedele-NOTES.md
+PHB*.tex
+phb-spell-error.tex
+.phb-spell-review-state.json
+DMG*.tex
+DMG*.rtf
+TOM.tex
+TOM.pdf
+CPH*.tex
+CPH*.pdf
+MonMon*.tex
+POCOMTAC-full.tex
+POCOMTAC-full.pdf
+
+# Scansioni e PDF dei manuali originali (non distribuire)
+1PHB*.pdf
+1phb*.pdf
+2DMG*
+3MonM.pdf
+4TOM.pdf
+5PSIONIC*.pdf
+6POCOMTAC-ORIG.pdf
+7POSKPOW.pdf
+8POSPEMAG.pdf
+spellita*.pdf
+
+# Copie di lavoro con suffisso " (copia N)"
+* \(copia *.tex
+* \(copia *.pdf
+* \[conflicted\].*
+
+# Cartelle di lavoro locali non pubblicate
+SADE_old/
+capitoli/
+__pycache__/
+PHB-Images/
+
+# Artefatti build xelatex
+*.xdv
